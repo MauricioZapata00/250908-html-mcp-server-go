@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  html-mcp-server-go:
+    build: .
+    container_name: html-mcp-server-go
+    ports:
+      - "8085:8085"
+    environment:
+      - CHROME_BIN=/usr/bin/chromium-browser
+      - CHROME_PATH=/usr/bin/chromium-browser
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8085/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    networks:
+      - html-mcp-network
+
+networks:
+  html-mcp-network:
+    driver: bridge
