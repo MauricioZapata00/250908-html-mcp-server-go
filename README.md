@@ -151,6 +151,49 @@ Fetch and extract content from web pages.
 - `timeout_seconds`: Request timeout
 - `wait_for_selector`: CSS selector to wait for
 
+### MCP Client Configuration
+
+Add one of these configurations to your MCP client settings:
+
+#### Local Development (with Go installed)
+```json
+{
+  "mcpServers": {
+    "html-mcp-server-go": {
+      "command": "go",
+      "args": ["run", "./cmd", "-mode=mcp"],
+      "cwd": "/path/to/html-mcp-server-go"
+    }
+  }
+}
+```
+
+#### Binary Execution (compiled binary)
+```json
+{
+  "mcpServers": {
+    "html-mcp-server-go": {
+      "command": "/path/to/html-mcp-server",
+      "args": ["-mode=mcp"]
+    }
+  }
+}
+```
+
+#### Docker Container
+```json
+{
+  "mcpServers": {
+    "html-mcp-server-go": {
+      "command": "docker",
+      "args": ["run", "--rm", "-i", "html-mcp-server-go", "-mode=mcp"]
+    }
+  }
+}
+```
+
+**Note:** Replace `/path/to/html-mcp-server-go` and `/path/to/html-mcp-server` with the actual paths to your project directory and binary file respectively.
+
 ## Architecture
 
 The project follows Clean Architecture principles:
